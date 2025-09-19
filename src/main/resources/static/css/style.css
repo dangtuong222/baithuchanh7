@@ -1,0 +1,127 @@
+@charset "UTF-8";
+
+/* Reset cơ bản */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: #f9fbfd;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* Header & Footer */
+header, footer {
+    padding: 15px 25px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.header-container {
+    display: flex;
+    flex-direction: column;   /* Ảnh nằm trên, text dưới */
+    align-items: center;      /* Căn giữa ngang */
+    text-align: center;       /* Căn chữ giữa */
+    gap: 12px;
+}
+
+.header-container img {
+    width: 150px;             /* Ảnh to hơn */
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid #007bff;
+    margin-bottom: 8px;
+}
+
+/* Navbar */
+nav {
+    text-align: center;
+    margin-top: 10px;
+}
+
+nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #007bff;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #0056b3;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #007bff;
+    color: white;
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background: #f8faff;
+}
+
+/* Buttons */
+button {
+    padding: 8px 14px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 4px;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+/* Paging */
+.paging {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.paging a {
+    margin: 0 4px;
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #007bff;
+    transition: all 0.3s ease;
+}
+
+.paging a:hover {
+    background: #007bff;
+    color: white;
+}
+
+.paging a.current {
+    background: #007bff;
+    color: white;
+    font-weight: bold;
+    border-color: #007bff;
+}
