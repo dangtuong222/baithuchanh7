@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Thêm / Sửa Category</title>
+    <style>
+        .form-container {
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 25px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #007bff;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #444;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 15px;
+            transition: border 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-save {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #0056b3;
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background: #565e64;
+        }
+    </style>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="form-container">
+        <h2 th:text="${category.id} != null ? 'Edit Category' : 'Add Category'"></h2>
+        <form th:action="@{/categories/save}" th:object="${category}" method="post">
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="form-group">
+                <label>Name:</label>
+                <input type="text" th:field="*{name}" required/>
+            </div>
+
+            <div class="form-group">
+                <label>Description:</label>
+                <input type="text" th:field="*{description}" />
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-save">Save</button>
+                <a th:href="@{/categories}" class="btn btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+</body>
+</html>
